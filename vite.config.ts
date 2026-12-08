@@ -8,7 +8,8 @@ export default defineConfig({
     port: 5173,
     strictPort: true,
     watch: {
-      ignored: ["src-tauri/**"],
+      ignored: (path) =>
+        path.replace(/\\/g, "/").includes("/src-tauri/"),
     },
   },
   envPrefix: ["VITE_", "TAURI_"],
