@@ -59,11 +59,25 @@ npm run tauri dev
 
 ### 5. Build di rilascio
 
+Su Windows, il modo più semplice è doppio clic su **`build-installer.bat`**:
+prepara l'ambiente, installa le dipendenze, compila e apre la cartella con
+l'installer pronto.
+
+In alternativa, da terminale:
+
 ```bash
 npm run tauri build
 ```
 
-Gli installer si trovano in `src-tauri/target/release/bundle/`.
+L'installer `.msi` si trova in `src-tauri/target/release/bundle/msi/`.
+
+> Nota: chi **installa** il `.msi` non ha bisogno di Node, Rust né degli SDK:
+> il pacchetto è autonomo (WebView2 incluso, scaricato automaticamente se
+> assente). Questi prerequisiti servono solo su chi **compila**.
+>
+> Consiglio: carica ogni nuovo `.msi` in una release su GitHub (sezione
+> Releases), così puoi reinstallare l'app su qualsiasi PC direttamente dal
+> sito, senza ricompilare.
 
 ## Struttura
 
