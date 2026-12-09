@@ -30,6 +30,11 @@ export default function Library({ session }: { session: Session }) {
   const [query, setQuery] = useState("");
   const [platformFilter, setPlatformFilter] = useState("");
   const [editing, setEditing] = useState<SoftwareEntry | "new" | null>(null);
+  const [menu, setMenu] = useState<{
+    x: number;
+    y: number;
+    entry: SoftwareEntry;
+  } | null>(null);
 
   async function load() {
     const { data, error } = await supabase
@@ -143,7 +148,15 @@ export default function Library({ session }: { session: Session }) {
 
       <ul className="grid">
         {filtered.map((e) => (
-          <li key={e.id} className="card entry">
+          <li
+            key={e.id}
+            className="card entry"
+            title="Clic destro per modificare o eliminare"
+            onContextMenu={(ev) => {
+              ev.preventDefault();
+              setMenu({ x: ev.clientX, y: ev.clientY, entry: e });
+            }}
+          >
             <div className="entry-head">
               <h2>{e.title}</h2>
               <span className="platform">{e.platform}</span>
@@ -162,9 +175,6 @@ export default function Library({ session }: { session: Session }) {
                 Apri sorgente
               </button>
               <button onClick={() => setEditing(e)}>Modifica</button>
-              <button className="danger" onClick={() => remove(e.id)}>
-                Elimina
-              </button>
             </div>
             <p className="source-type">{e.source_type}</p>
           </li>
@@ -175,6 +185,40 @@ export default function Library({ session }: { session: Session }) {
           </li>
         )}
       </ul>
+
+      {menu && (
+        <>
+          <div
+            className="ctx-backdrop"
+            onClick={() => setMenu(null)}
+            onContextMenu={(ev) => {
+              ev.preventDefault();
+              setMenu(null);
+            }}
+          />
+          <div className="ctx-menu" style={{ top: menu.y, left: menu.x }}>
+            <button
+              onClick={() => {
+                const entry = menu.entry;
+                setMenu(null);
+                setEditing(entry);
+              }}
+            >
+              Modifica
+            </button>
+            <button
+              className="danger"
+              onClick={() => {
+                const entry = menu.entry;
+                setMenu(null);
+                remove(entry.id);
+              }}
+            >
+              Elimina
+            </button>
+          </div>
+        </>
+      )}
     </div>
   );
 }

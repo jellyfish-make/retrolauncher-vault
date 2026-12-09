@@ -217,12 +217,39 @@ button.link:hover {
   margin-top: 0.75rem;
 }
 
-.entry .actions a {
+.entry .actions button.primary {
   flex: 1;
 }
 
-.entry .actions a button {
-  width: 100%;
+.ctx-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+}
+
+.ctx-menu {
+  position: fixed;
+  z-index: 41;
+  background: #1a1d26;
+  border: 1px solid #2a2e3a;
+  border-radius: 8px;
+  padding: 0.25rem;
+  display: flex;
+  flex-direction: column;
+  min-width: 150px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.ctx-menu button {
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+}
+
+.ctx-menu button:hover {
+  background: #2a2e3a;
 }
 
 .entry-form {
